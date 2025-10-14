@@ -1,0 +1,330 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="NGCoreModelStoreContainer" CdmEntityContainer="NGCoreEntities">
+    <EntitySetMapping Name="Line">
+      <EntityTypeMapping TypeName="NGCoreModel.Line">
+        <MappingFragment StoreEntitySet="Line">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Alias" ColumnName="Alias" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="AreaId" ColumnName="AreaId" />
+          <ScalarProperty Name="IsScheduled" ColumnName="IsScheduled" />
+          <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+          <ScalarProperty Name="IsHJInteractive" ColumnName="IsHJInteractive" />
+          <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+          <ScalarProperty Name="IsMattecInteractive" ColumnName="IsMattecInteractive" />
+          <ScalarProperty Name="SecondaryDescription" ColumnName="SecondaryDescription" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleProducts">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleProducts">
+        <MappingFragment StoreEntitySet="ScaleProducts">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Weight" ColumnName="Weight" />
+          <ScalarProperty Name="MaxTolerance" ColumnName="MaxTolerance" />
+          <ScalarProperty Name="MinTolerance" ColumnName="MinTolerance" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleRecords">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleRecords">
+        <MappingFragment StoreEntitySet="ScaleRecords">
+          <ScalarProperty Name="IsUnrecognizedItem" ColumnName="IsUnrecognizedItem" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CurrentUPC" ColumnName="CurrentUPC" />
+          <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="IsValidToSpec" ColumnName="IsValidToSpec" />
+          <ScalarProperty Name="ExpectedWeight" ColumnName="ExpectedWeight" />
+          <ScalarProperty Name="ScaleWeight" ColumnName="ScaleWeight" />
+          <ScalarProperty Name="WeightDifference" ColumnName="WeightDifference" />
+          <ScalarProperty Name="IsOverWeight" ColumnName="IsOverWeight" />
+          <ScalarProperty Name="IsUnderWeight" ColumnName="IsUnderWeight" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="IsRework" ColumnName="IsRework" />
+          <ScalarProperty Name="PartNumber" ColumnName="PartNumber" />
+          <ScalarProperty Name="Note" ColumnName="Note" />
+          <ScalarProperty Name="MaxToleranceSpec" ColumnName="MaxToleranceSpec" />
+          <ScalarProperty Name="MinToleranceSpec" ColumnName="MinToleranceSpec" />
+          <ScalarProperty Name="MaxToleranceTotal" ColumnName="MaxToleranceTotal" />
+          <ScalarProperty Name="MinToleranceTotal" ColumnName="MinToleranceTotal" />
+          <ScalarProperty Name="Schedule" ColumnName="Schedule" />
+          <ScalarProperty Name="ReworkType" ColumnName="ReworkType" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleRecordsHistory">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleRecordsHistory">
+        <MappingFragment StoreEntitySet="ScaleRecordsHistory">
+          <ScalarProperty Name="IsUnrecognizedItem" ColumnName="IsUnrecognizedItem" />
+          <ScalarProperty Name="ReworkType" ColumnName="ReworkType" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="CurrentUPC" ColumnName="CurrentUPC" />
+          <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="IsValidToSpec" ColumnName="IsValidToSpec" />
+          <ScalarProperty Name="ExpectedWeight" ColumnName="ExpectedWeight" />
+          <ScalarProperty Name="ScaleWeight" ColumnName="ScaleWeight" />
+          <ScalarProperty Name="WeightDifference" ColumnName="WeightDifference" />
+          <ScalarProperty Name="IsOverWeight" ColumnName="IsOverWeight" />
+          <ScalarProperty Name="IsUnderWeight" ColumnName="IsUnderWeight" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="IsRework" ColumnName="IsRework" />
+          <ScalarProperty Name="PartNumber" ColumnName="PartNumber" />
+          <ScalarProperty Name="Note" ColumnName="Note" />
+          <ScalarProperty Name="MaxToleranceSpec" ColumnName="MaxToleranceSpec" />
+          <ScalarProperty Name="MinToleranceSpec" ColumnName="MinToleranceSpec" />
+          <ScalarProperty Name="MaxToleranceTotal" ColumnName="MaxToleranceTotal" />
+          <ScalarProperty Name="MinToleranceTotal" ColumnName="MinToleranceTotal" />
+          <ScalarProperty Name="Schedule" ColumnName="Schedule" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductionScreenListItems">
+      <EntityTypeMapping TypeName="NGCoreModel.ProductionScreenListItems">
+        <MappingFragment StoreEntitySet="ProductionScreenListItems">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="LineName" ColumnName="LineName" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+          <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+          <ScalarProperty Name="ItemNumber" ColumnName="ItemNumber" />
+          <ScalarProperty Name="Model" ColumnName="Model" />
+          <ScalarProperty Name="PlannedQty" ColumnName="PlannedQty" />
+          <ScalarProperty Name="ActualQty" ColumnName="ActualQty" />
+          <ScalarProperty Name="WorkOrder" ColumnName="WorkOrder" />
+          <ScalarProperty Name="WorkOrderQty" ColumnName="WorkOrderQty" />
+          <ScalarProperty Name="WorkOrderActualQty" ColumnName="WorkOrderActualQty" />
+          <ScalarProperty Name="IsScheduled" ColumnName="IsScheduled" />
+          <ScalarProperty Name="ItemTackTime" ColumnName="ItemTackTime" />
+          <ScalarProperty Name="LineAvgTackTime" ColumnName="LineAvgTackTime" />
+          <ScalarProperty Name="Sequence" ColumnName="Sequence" />
+          <ScalarProperty Name="UpdatedTimeStamp" ColumnName="UpdatedTimeStamp" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LineScalePorts">
+      <EntityTypeMapping TypeName="NGCoreModel.LineScalePorts">
+        <MappingFragment StoreEntitySet="LineScalePorts">
+          <ScalarProperty Name="PortName" ColumnName="PortName" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Users">
+      <EntityTypeMapping TypeName="NGCoreModel.Users">
+        <MappingFragment StoreEntitySet="Users">
+          <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+          <ScalarProperty Name="MainLocationId" ColumnName="MainLocationId" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="ShiftId" ColumnName="ShiftId" />
+          <ScalarProperty Name="IsAssignable" ColumnName="IsAssignable" />
+          <ScalarProperty Name="IsAssigned" ColumnName="IsAssigned" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="LastLogin" ColumnName="LastLogin" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="Number" ColumnName="Number" />
+          <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+          <ScalarProperty Name="UserTypeId" ColumnName="UserTypeId" />
+          <ScalarProperty Name="Guid" ColumnName="Guid" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="Username" ColumnName="Username" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ParameterTypes">
+      <EntityTypeMapping TypeName="NGCoreModel.ParameterTypes">
+        <MappingFragment StoreEntitySet="ParameterTypes">
+          <ScalarProperty Name="LastUpdatedDate" ColumnName="LastUpdatedDate" />
+          <ScalarProperty Name="IsEnabled" ColumnName="IsEnabled" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Areas">
+      <EntityTypeMapping TypeName="NGCoreModel.Areas">
+        <MappingFragment StoreEntitySet="Areas">
+          <ScalarProperty Name="IsCARTInteractive" ColumnName="IsCARTInteractive" />
+          <ScalarProperty Name="IsLPAInteractive" ColumnName="IsLPAInteractive" />
+          <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+          <ScalarProperty Name="IsDailyCapture" ColumnName="IsDailyCapture" />
+          <ScalarProperty Name="SecondaryDescription" ColumnName="SecondaryDescription" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+          <ScalarProperty Name="DepartmentId" ColumnName="DepartmentId" />
+          <ScalarProperty Name="AreaTypeId" ColumnName="AreaTypeId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Alias" ColumnName="Alias" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleReworkAccessUsers">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleReworkAccessUsers">
+        <MappingFragment StoreEntitySet="ScaleReworkAccessUsers">
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Access" ColumnName="Access" />
+          <ScalarProperty Name="Identifier" ColumnName="Identifier" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleReworkIdentifiers">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleReworkIdentifiers">
+        <MappingFragment StoreEntitySet="ScaleReworkIdentifiers">
+          <ScalarProperty Name="ReworkType" ColumnName="ReworkType" />
+          <ScalarProperty Name="ItemNumber" ColumnName="ItemNumber" />
+          <ScalarProperty Name="ArchivedDate" ColumnName="ArchivedDate" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Identifier" ColumnName="Identifier" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleReworkOTPS">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleReworkOTPS">
+        <MappingFragment StoreEntitySet="ScaleReworkOTPS">
+          <ScalarProperty Name="OTP" ColumnName="OTP" />
+          <ScalarProperty Name="CreatedByUserId" ColumnName="CreatedByUserId" />
+          <ScalarProperty Name="ExpirationMinute" ColumnName="ExpirationMinute" />
+          <ScalarProperty Name="ExpirationHour" ColumnName="ExpirationHour" />
+          <ScalarProperty Name="IsExpired" ColumnName="IsExpired" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ExpirationDate" ColumnName="ExpirationDate" />
+          <ScalarProperty Name="ReworkId" ColumnName="ReworkId" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleReworks">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleReworks">
+        <MappingFragment StoreEntitySet="ScaleReworks">
+          <ScalarProperty Name="ReworkIdentifier" ColumnName="ReworkIdentifier" />
+          <ScalarProperty Name="ReworkId" ColumnName="ReworkId" />
+          <ScalarProperty Name="ReworkType" ColumnName="ReworkType" />
+          <ScalarProperty Name="MinToleranceTotal" ColumnName="MinToleranceTotal" />
+          <ScalarProperty Name="MaxToleranceTotal" ColumnName="MaxToleranceTotal" />
+          <ScalarProperty Name="MinToleranceSpec" ColumnName="MinToleranceSpec" />
+          <ScalarProperty Name="MaxToleranceSpec" ColumnName="MaxToleranceSpec" />
+          <ScalarProperty Name="Note" ColumnName="Note" />
+          <ScalarProperty Name="PartNumber" ColumnName="PartNumber" />
+          <ScalarProperty Name="IsRework" ColumnName="IsRework" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="IsUnderWeight" ColumnName="IsUnderWeight" />
+          <ScalarProperty Name="IsOverWeight" ColumnName="IsOverWeight" />
+          <ScalarProperty Name="WeightDifference" ColumnName="WeightDifference" />
+          <ScalarProperty Name="ScaleWeight" ColumnName="ScaleWeight" />
+          <ScalarProperty Name="ExpectedWeight" ColumnName="ExpectedWeight" />
+          <ScalarProperty Name="IsValidToSpec" ColumnName="IsValidToSpec" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+          <ScalarProperty Name="CurrentUPC" ColumnName="CurrentUPC" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleReworkOTPSListItems">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleReworkOTPSListItems">
+        <MappingFragment StoreEntitySet="ScaleReworkOTPSListItems">
+          <ScalarProperty Name="OTP" ColumnName="OTP" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="ReworkType" ColumnName="ReworkType" />
+          <ScalarProperty Name="ItemNumber" ColumnName="ItemNumber" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Identifier" ColumnName="Identifier" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="CreatedByUserId" ColumnName="CreatedByUserId" />
+          <ScalarProperty Name="ExpirationMinute" ColumnName="ExpirationMinute" />
+          <ScalarProperty Name="ExpirationHour" ColumnName="ExpirationHour" />
+          <ScalarProperty Name="IsExpired" ColumnName="IsExpired" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ExpirationDate" ColumnName="ExpirationDate" />
+          <ScalarProperty Name="ReworkId" ColumnName="ReworkId" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleOTPS">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleOTPS">
+        <MappingFragment StoreEntitySet="ScaleOTPS">
+          <ScalarProperty Name="OTP" ColumnName="OTP" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleRecordsListItems">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleRecordsListItems">
+        <MappingFragment StoreEntitySet="ScaleRecordsListItems">
+          <ScalarProperty Name="Line" ColumnName="Line" />
+          <ScalarProperty Name="IsUnrecognizedItem" ColumnName="IsUnrecognizedItem" />
+          <ScalarProperty Name="ReworkType" ColumnName="ReworkType" />
+          <ScalarProperty Name="Schedule" ColumnName="Schedule" />
+          <ScalarProperty Name="MinToleranceTotal" ColumnName="MinToleranceTotal" />
+          <ScalarProperty Name="MaxToleranceTotal" ColumnName="MaxToleranceTotal" />
+          <ScalarProperty Name="MinToleranceSpec" ColumnName="MinToleranceSpec" />
+          <ScalarProperty Name="MaxToleranceSpec" ColumnName="MaxToleranceSpec" />
+          <ScalarProperty Name="Note" ColumnName="Note" />
+          <ScalarProperty Name="PartNumber" ColumnName="PartNumber" />
+          <ScalarProperty Name="IsRework" ColumnName="IsRework" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="IsUnderWeight" ColumnName="IsUnderWeight" />
+          <ScalarProperty Name="IsOverWeight" ColumnName="IsOverWeight" />
+          <ScalarProperty Name="WeightDifference" ColumnName="WeightDifference" />
+          <ScalarProperty Name="ScaleWeight" ColumnName="ScaleWeight" />
+          <ScalarProperty Name="ExpectedWeight" ColumnName="ExpectedWeight" />
+          <ScalarProperty Name="IsValidToSpec" ColumnName="IsValidToSpec" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+          <ScalarProperty Name="CurrentUPC" ColumnName="CurrentUPC" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScaleReworksListItems">
+      <EntityTypeMapping TypeName="NGCoreModel.ScaleReworksListItems">
+        <MappingFragment StoreEntitySet="ScaleReworksListItems">
+          <ScalarProperty Name="ReworkCreatedBy" ColumnName="ReworkCreatedBy" />
+          <ScalarProperty Name="ReworkType" ColumnName="ReworkType" />
+          <ScalarProperty Name="ReworkItemNumber" ColumnName="ReworkItemNumber" />
+          <ScalarProperty Name="ReworkDescription" ColumnName="ReworkDescription" />
+          <ScalarProperty Name="ReworkDate" ColumnName="ReworkDate" />
+          <ScalarProperty Name="ReworkId" ColumnName="ReworkId" />
+          <ScalarProperty Name="MinToleranceTotal" ColumnName="MinToleranceTotal" />
+          <ScalarProperty Name="MaxToleranceTotal" ColumnName="MaxToleranceTotal" />
+          <ScalarProperty Name="MinToleranceSpec" ColumnName="MinToleranceSpec" />
+          <ScalarProperty Name="MaxToleranceSpec" ColumnName="MaxToleranceSpec" />
+          <ScalarProperty Name="Note" ColumnName="Note" />
+          <ScalarProperty Name="PartNumber" ColumnName="PartNumber" />
+          <ScalarProperty Name="IsRework" ColumnName="IsRework" />
+          <ScalarProperty Name="Line" ColumnName="Line" />
+          <ScalarProperty Name="LineId" ColumnName="LineId" />
+          <ScalarProperty Name="IsUnderWeight" ColumnName="IsUnderWeight" />
+          <ScalarProperty Name="IsOverWeight" ColumnName="IsOverWeight" />
+          <ScalarProperty Name="WeightDifference" ColumnName="WeightDifference" />
+          <ScalarProperty Name="ScaleWeight" ColumnName="ScaleWeight" />
+          <ScalarProperty Name="ExpectedWeight" ColumnName="ExpectedWeight" />
+          <ScalarProperty Name="IsValidToSpec" ColumnName="IsValidToSpec" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="SerialNumber" ColumnName="SerialNumber" />
+          <ScalarProperty Name="CurrentUPC" ColumnName="CurrentUPC" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

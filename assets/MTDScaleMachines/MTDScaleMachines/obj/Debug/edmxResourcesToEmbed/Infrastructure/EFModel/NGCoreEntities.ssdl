@@ -1,0 +1,610 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="NGCoreModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Areas">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="Alias" Type="nvarchar" MaxLength="150" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" />
+    <Property Name="AreaTypeId" Type="int" Nullable="false" />
+    <Property Name="DepartmentId" Type="int" />
+    <Property Name="OwnerId" Type="int" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="SecondaryDescription" Type="nvarchar" MaxLength="150" />
+    <Property Name="IsDailyCapture" Type="bit" Nullable="false" />
+    <Property Name="LocationId" Type="int" />
+    <Property Name="IsLPAInteractive" Type="bit" />
+    <Property Name="IsCARTInteractive" Type="bit" />
+  </EntityType>
+  <EntityType Name="Line">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Alias" Type="nvarchar" MaxLength="100" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="AreaId" Type="int" Nullable="false" />
+    <Property Name="IsScheduled" Type="bit" Nullable="false" />
+    <Property Name="OwnerId" Type="int" />
+    <Property Name="IsHJInteractive" Type="bit" />
+    <Property Name="LocationId" Type="int" />
+    <Property Name="IsMattecInteractive" Type="bit" />
+    <Property Name="SecondaryDescription" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="LineScalePorts">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LineId" Type="int" Nullable="false" />
+    <Property Name="PortName" Type="nvarchar" MaxLength="15" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ParameterTypes">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Value" Type="nvarchar" MaxLength="500" Nullable="false" />
+    <Property Name="IsEnabled" Type="bit" Nullable="false" />
+    <Property Name="LastUpdatedDate" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleOTPS">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OTP" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleProducts">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Code" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="300" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="350" Nullable="false" />
+    <Property Name="Weight" Type="float" Nullable="false" />
+    <Property Name="MaxTolerance" Type="float" Nullable="false" />
+    <Property Name="MinTolerance" Type="float" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleRecords">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CurrentUPC" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="SerialNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Timestamp" Type="datetime" Nullable="false" />
+    <Property Name="IsValidToSpec" Type="bit" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="float" Nullable="false" />
+    <Property Name="ScaleWeight" Type="float" Nullable="false" />
+    <Property Name="WeightDifference" Type="float" Nullable="false" />
+    <Property Name="IsOverWeight" Type="bit" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="bit" Nullable="false" />
+    <Property Name="LineId" Type="int" Nullable="false" />
+    <Property Name="IsRework" Type="bit" Nullable="false" />
+    <Property Name="PartNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Note" Type="nvarchar" MaxLength="100" />
+    <Property Name="MaxToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="Schedule" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReworkType" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsUnrecognizedItem" Type="bit" />
+  </EntityType>
+  <EntityType Name="ScaleRecordsHistory">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CurrentUPC" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="SerialNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Timestamp" Type="datetime" Nullable="false" />
+    <Property Name="IsValidToSpec" Type="bit" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="float" Nullable="false" />
+    <Property Name="ScaleWeight" Type="float" Nullable="false" />
+    <Property Name="WeightDifference" Type="float" Nullable="false" />
+    <Property Name="IsOverWeight" Type="bit" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="bit" Nullable="false" />
+    <Property Name="LineId" Type="int" Nullable="false" />
+    <Property Name="IsRework" Type="bit" Nullable="false" />
+    <Property Name="PartNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Note" Type="nvarchar" MaxLength="100" />
+    <Property Name="MaxToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="Schedule" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReworkType" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsUnrecognizedItem" Type="bit" />
+  </EntityType>
+  <EntityType Name="ScaleReworkAccessUsers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Identifier" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Access" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleReworkIdentifiers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Identifier" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="ArchivedDate" Type="datetime" Nullable="false" />
+    <Property Name="ItemNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ReworkType" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleReworkOTPS">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LineId" Type="int" Nullable="false" />
+    <Property Name="ReworkId" Type="int" Nullable="false" />
+    <Property Name="ExpirationDate" Type="datetime" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+    <Property Name="IsExpired" Type="bit" Nullable="false" />
+    <Property Name="ExpirationHour" Type="int" Nullable="false" />
+    <Property Name="ExpirationMinute" Type="int" Nullable="false" />
+    <Property Name="CreatedByUserId" Type="int" Nullable="false" />
+    <Property Name="OTP" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleReworks">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CurrentUPC" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="SerialNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Timestamp" Type="datetime" Nullable="false" />
+    <Property Name="IsValidToSpec" Type="bit" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="float" Nullable="false" />
+    <Property Name="ScaleWeight" Type="float" Nullable="false" />
+    <Property Name="WeightDifference" Type="float" Nullable="false" />
+    <Property Name="IsOverWeight" Type="bit" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="bit" Nullable="false" />
+    <Property Name="LineId" Type="int" Nullable="false" />
+    <Property Name="IsRework" Type="bit" Nullable="false" />
+    <Property Name="PartNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Note" Type="nvarchar" MaxLength="100" />
+    <Property Name="MaxToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="ReworkType" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReworkId" Type="int" Nullable="false" />
+    <Property Name="ReworkIdentifier" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Username" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="FirstName" Type="nvarchar" MaxLength="20" />
+    <Property Name="LastName" Type="nvarchar" MaxLength="25" />
+    <Property Name="Guid" Type="binary" MaxLength="50" />
+    <Property Name="UserTypeId" Type="int" Nullable="false" />
+    <Property Name="OwnerId" Type="int" Nullable="false" />
+    <Property Name="Number" Type="int" Nullable="false" />
+    <Property Name="Password" Type="nvarchar" MaxLength="200" />
+    <Property Name="LastLogin" Type="datetime" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="PhoneNumber" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsAssigned" Type="bit" Nullable="false" />
+    <Property Name="IsAssignable" Type="bit" Nullable="false" />
+    <Property Name="ShiftId" Type="int" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="MainLocationId" Type="int" />
+    <Property Name="CountryCode" Type="nvarchar" MaxLength="5" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'NGCore.dbo.ProductionScreenListItems' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="ProductionScreenListItems">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="Timestamp" />
+      <PropertyRef Name="StartTime" />
+      <PropertyRef Name="EndTime" />
+      <PropertyRef Name="PlannedQty" />
+      <PropertyRef Name="ActualQty" />
+      <PropertyRef Name="WorkOrder" />
+      <PropertyRef Name="WorkOrderQty" />
+      <PropertyRef Name="WorkOrderActualQty" />
+      <PropertyRef Name="IsScheduled" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="LineId" Type="int" />
+    <Property Name="LineName" Type="nvarchar" MaxLength="100" />
+    <Property Name="Timestamp" Type="datetime" Nullable="false" />
+    <Property Name="StartTime" Type="int" Nullable="false" />
+    <Property Name="EndTime" Type="int" Nullable="false" />
+    <Property Name="ItemNumber" Type="nvarchar" MaxLength="250" />
+    <Property Name="Model" Type="nvarchar" MaxLength="250" />
+    <Property Name="PlannedQty" Type="int" Nullable="false" />
+    <Property Name="ActualQty" Type="int" Nullable="false" />
+    <Property Name="WorkOrder" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="WorkOrderQty" Type="int" Nullable="false" />
+    <Property Name="WorkOrderActualQty" Type="int" Nullable="false" />
+    <Property Name="IsScheduled" Type="bit" Nullable="false" />
+    <Property Name="ItemTackTime" Type="float" />
+    <Property Name="LineAvgTackTime" Type="float" />
+    <Property Name="Sequence" Type="int" />
+    <Property Name="UpdatedTimeStamp" Type="datetime" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'NGCore.dbo.ScaleRecordsListItems' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="ScaleRecordsListItems">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="CurrentUPC" />
+      <PropertyRef Name="SerialNumber" />
+      <PropertyRef Name="Timestamp" />
+      <PropertyRef Name="IsValidToSpec" />
+      <PropertyRef Name="ExpectedWeight" />
+      <PropertyRef Name="ScaleWeight" />
+      <PropertyRef Name="WeightDifference" />
+      <PropertyRef Name="IsOverWeight" />
+      <PropertyRef Name="IsUnderWeight" />
+      <PropertyRef Name="LineId" />
+      <PropertyRef Name="IsRework" />
+      <PropertyRef Name="PartNumber" />
+      <PropertyRef Name="MaxToleranceSpec" />
+      <PropertyRef Name="MinToleranceSpec" />
+      <PropertyRef Name="MaxToleranceTotal" />
+      <PropertyRef Name="MinToleranceTotal" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="CurrentUPC" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="SerialNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Timestamp" Type="datetime" Nullable="false" />
+    <Property Name="IsValidToSpec" Type="bit" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="float" Nullable="false" />
+    <Property Name="ScaleWeight" Type="float" Nullable="false" />
+    <Property Name="WeightDifference" Type="float" Nullable="false" />
+    <Property Name="IsOverWeight" Type="bit" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="bit" Nullable="false" />
+    <Property Name="LineId" Type="int" Nullable="false" />
+    <Property Name="IsRework" Type="bit" Nullable="false" />
+    <Property Name="PartNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Note" Type="nvarchar" MaxLength="100" />
+    <Property Name="MaxToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="Schedule" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReworkType" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsUnrecognizedItem" Type="bit" />
+    <Property Name="Line" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'NGCore.dbo.ScaleReworkOTPSListItems' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="ScaleReworkOTPSListItems">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="LineId" />
+      <PropertyRef Name="ReworkId" />
+      <PropertyRef Name="ExpirationDate" />
+      <PropertyRef Name="CreatedDate" />
+      <PropertyRef Name="IsExpired" />
+      <PropertyRef Name="ExpirationHour" />
+      <PropertyRef Name="ExpirationMinute" />
+      <PropertyRef Name="CreatedByUserId" />
+      <PropertyRef Name="OTP" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="LineId" Type="int" Nullable="false" />
+    <Property Name="ReworkId" Type="int" Nullable="false" />
+    <Property Name="ExpirationDate" Type="datetime" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+    <Property Name="IsExpired" Type="bit" Nullable="false" />
+    <Property Name="ExpirationHour" Type="int" Nullable="false" />
+    <Property Name="ExpirationMinute" Type="int" Nullable="false" />
+    <Property Name="CreatedByUserId" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="Identifier" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="ItemNumber" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReworkType" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+    <Property Name="OTP" Type="int" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'NGCore.dbo.ScaleReworksListItems' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="ScaleReworksListItems">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="CurrentUPC" />
+      <PropertyRef Name="SerialNumber" />
+      <PropertyRef Name="Timestamp" />
+      <PropertyRef Name="IsValidToSpec" />
+      <PropertyRef Name="ExpectedWeight" />
+      <PropertyRef Name="ScaleWeight" />
+      <PropertyRef Name="WeightDifference" />
+      <PropertyRef Name="IsOverWeight" />
+      <PropertyRef Name="IsUnderWeight" />
+      <PropertyRef Name="LineId" />
+      <PropertyRef Name="IsRework" />
+      <PropertyRef Name="PartNumber" />
+      <PropertyRef Name="MaxToleranceSpec" />
+      <PropertyRef Name="MinToleranceSpec" />
+      <PropertyRef Name="MaxToleranceTotal" />
+      <PropertyRef Name="MinToleranceTotal" />
+      <PropertyRef Name="ReworkId" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="CurrentUPC" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="SerialNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Timestamp" Type="datetime" Nullable="false" />
+    <Property Name="IsValidToSpec" Type="bit" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="float" Nullable="false" />
+    <Property Name="ScaleWeight" Type="float" Nullable="false" />
+    <Property Name="WeightDifference" Type="float" Nullable="false" />
+    <Property Name="IsOverWeight" Type="bit" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="bit" Nullable="false" />
+    <Property Name="LineId" Type="int" Nullable="false" />
+    <Property Name="Line" Type="nvarchar" MaxLength="100" />
+    <Property Name="IsRework" Type="bit" Nullable="false" />
+    <Property Name="PartNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Note" Type="nvarchar" MaxLength="100" />
+    <Property Name="MaxToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="float" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="float" Nullable="false" />
+    <Property Name="ReworkId" Type="int" Nullable="false" />
+    <Property Name="ReworkDate" Type="datetime" />
+    <Property Name="ReworkDescription" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReworkItemNumber" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReworkType" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReworkCreatedBy" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <Association Name="FK_Line_Areas">
+    <End Role="Areas" Type="Self.Areas" Multiplicity="1" />
+    <End Role="Line" Type="Self.Line" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Areas">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Line">
+        <PropertyRef Name="AreaId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LineScalePorts_Line">
+    <End Role="Line" Type="Self.Line" Multiplicity="1" />
+    <End Role="LineScalePorts" Type="Self.LineScalePorts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Line">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="LineScalePorts">
+        <PropertyRef Name="LineId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleRecords_Line">
+    <End Role="Line" Type="Self.Line" Multiplicity="1" />
+    <End Role="ScaleRecords" Type="Self.ScaleRecords" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Line">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleRecords">
+        <PropertyRef Name="LineId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworkOTPS_Line">
+    <End Role="Line" Type="Self.Line" Multiplicity="1" />
+    <End Role="ScaleReworkOTPS" Type="Self.ScaleReworkOTPS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Line">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworkOTPS">
+        <PropertyRef Name="LineId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworkOTPS_ScaleReworkAccessUsers">
+    <End Role="ScaleReworkAccessUsers" Type="Self.ScaleReworkAccessUsers" Multiplicity="1" />
+    <End Role="ScaleReworkOTPS" Type="Self.ScaleReworkOTPS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ScaleReworkAccessUsers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworkOTPS">
+        <PropertyRef Name="CreatedByUserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworkOTPS_ScaleReworkIdentifiers">
+    <End Role="ScaleReworkIdentifiers" Type="Self.ScaleReworkIdentifiers" Multiplicity="1" />
+    <End Role="ScaleReworkOTPS" Type="Self.ScaleReworkOTPS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ScaleReworkIdentifiers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworkOTPS">
+        <PropertyRef Name="ReworkId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworks_Line">
+    <End Role="Line" Type="Self.Line" Multiplicity="1" />
+    <End Role="ScaleReworks" Type="Self.ScaleReworks" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Line">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworks">
+        <PropertyRef Name="LineId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworks_ScaleReworkIdentifiers">
+    <End Role="ScaleReworkIdentifiers" Type="Self.ScaleReworkIdentifiers" Multiplicity="1" />
+    <End Role="ScaleReworks" Type="Self.ScaleReworks" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ScaleReworkIdentifiers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworks">
+        <PropertyRef Name="ReworkId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="NGCoreModelStoreContainer">
+    <EntitySet Name="Areas" EntityType="Self.Areas" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Line" EntityType="Self.Line" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LineScalePorts" EntityType="Self.LineScalePorts" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ParameterTypes" EntityType="Self.ParameterTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ScaleOTPS" EntityType="Self.ScaleOTPS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ScaleProducts" EntityType="Self.ScaleProducts" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ScaleRecords" EntityType="Self.ScaleRecords" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ScaleRecordsHistory" EntityType="Self.ScaleRecordsHistory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ScaleReworkAccessUsers" EntityType="Self.ScaleReworkAccessUsers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ScaleReworkIdentifiers" EntityType="Self.ScaleReworkIdentifiers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ScaleReworkOTPS" EntityType="Self.ScaleReworkOTPS" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ScaleReworks" EntityType="Self.ScaleReworks" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProductionScreenListItems" EntityType="Self.ProductionScreenListItems" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [ProductionScreenListItems].[Id] AS [Id], 
+    [ProductionScreenListItems].[LineId] AS [LineId], 
+    [ProductionScreenListItems].[LineName] AS [LineName], 
+    [ProductionScreenListItems].[Timestamp] AS [Timestamp], 
+    [ProductionScreenListItems].[StartTime] AS [StartTime], 
+    [ProductionScreenListItems].[EndTime] AS [EndTime], 
+    [ProductionScreenListItems].[ItemNumber] AS [ItemNumber], 
+    [ProductionScreenListItems].[Model] AS [Model], 
+    [ProductionScreenListItems].[PlannedQty] AS [PlannedQty], 
+    [ProductionScreenListItems].[ActualQty] AS [ActualQty], 
+    [ProductionScreenListItems].[WorkOrder] AS [WorkOrder], 
+    [ProductionScreenListItems].[WorkOrderQty] AS [WorkOrderQty], 
+    [ProductionScreenListItems].[WorkOrderActualQty] AS [WorkOrderActualQty], 
+    [ProductionScreenListItems].[IsScheduled] AS [IsScheduled], 
+    [ProductionScreenListItems].[ItemTackTime] AS [ItemTackTime], 
+    [ProductionScreenListItems].[LineAvgTackTime] AS [LineAvgTackTime], 
+    [ProductionScreenListItems].[Sequence] AS [Sequence], 
+    [ProductionScreenListItems].[UpdatedTimeStamp] AS [UpdatedTimeStamp]
+    FROM [dbo].[ProductionScreenListItems] AS [ProductionScreenListItems]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="ScaleRecordsListItems" EntityType="Self.ScaleRecordsListItems" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [ScaleRecordsListItems].[Id] AS [Id], 
+    [ScaleRecordsListItems].[CurrentUPC] AS [CurrentUPC], 
+    [ScaleRecordsListItems].[SerialNumber] AS [SerialNumber], 
+    [ScaleRecordsListItems].[Timestamp] AS [Timestamp], 
+    [ScaleRecordsListItems].[IsValidToSpec] AS [IsValidToSpec], 
+    [ScaleRecordsListItems].[ExpectedWeight] AS [ExpectedWeight], 
+    [ScaleRecordsListItems].[ScaleWeight] AS [ScaleWeight], 
+    [ScaleRecordsListItems].[WeightDifference] AS [WeightDifference], 
+    [ScaleRecordsListItems].[IsOverWeight] AS [IsOverWeight], 
+    [ScaleRecordsListItems].[IsUnderWeight] AS [IsUnderWeight], 
+    [ScaleRecordsListItems].[LineId] AS [LineId], 
+    [ScaleRecordsListItems].[IsRework] AS [IsRework], 
+    [ScaleRecordsListItems].[PartNumber] AS [PartNumber], 
+    [ScaleRecordsListItems].[Note] AS [Note], 
+    [ScaleRecordsListItems].[MaxToleranceSpec] AS [MaxToleranceSpec], 
+    [ScaleRecordsListItems].[MinToleranceSpec] AS [MinToleranceSpec], 
+    [ScaleRecordsListItems].[MaxToleranceTotal] AS [MaxToleranceTotal], 
+    [ScaleRecordsListItems].[MinToleranceTotal] AS [MinToleranceTotal], 
+    [ScaleRecordsListItems].[Schedule] AS [Schedule], 
+    [ScaleRecordsListItems].[ReworkType] AS [ReworkType], 
+    [ScaleRecordsListItems].[IsUnrecognizedItem] AS [IsUnrecognizedItem], 
+    [ScaleRecordsListItems].[Line] AS [Line]
+    FROM [dbo].[ScaleRecordsListItems] AS [ScaleRecordsListItems]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="ScaleReworkOTPSListItems" EntityType="Self.ScaleReworkOTPSListItems" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [ScaleReworkOTPSListItems].[Id] AS [Id], 
+    [ScaleReworkOTPSListItems].[LineId] AS [LineId], 
+    [ScaleReworkOTPSListItems].[ReworkId] AS [ReworkId], 
+    [ScaleReworkOTPSListItems].[ExpirationDate] AS [ExpirationDate], 
+    [ScaleReworkOTPSListItems].[CreatedDate] AS [CreatedDate], 
+    [ScaleReworkOTPSListItems].[IsExpired] AS [IsExpired], 
+    [ScaleReworkOTPSListItems].[ExpirationHour] AS [ExpirationHour], 
+    [ScaleReworkOTPSListItems].[ExpirationMinute] AS [ExpirationMinute], 
+    [ScaleReworkOTPSListItems].[CreatedByUserId] AS [CreatedByUserId], 
+    [ScaleReworkOTPSListItems].[Name] AS [Name], 
+    [ScaleReworkOTPSListItems].[Identifier] AS [Identifier], 
+    [ScaleReworkOTPSListItems].[IsActive] AS [IsActive], 
+    [ScaleReworkOTPSListItems].[ItemNumber] AS [ItemNumber], 
+    [ScaleReworkOTPSListItems].[ReworkType] AS [ReworkType], 
+    [ScaleReworkOTPSListItems].[CreatedBy] AS [CreatedBy], 
+    [ScaleReworkOTPSListItems].[OTP] AS [OTP]
+    FROM [dbo].[ScaleReworkOTPSListItems] AS [ScaleReworkOTPSListItems]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="ScaleReworksListItems" EntityType="Self.ScaleReworksListItems" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [ScaleReworksListItems].[Id] AS [Id], 
+    [ScaleReworksListItems].[CurrentUPC] AS [CurrentUPC], 
+    [ScaleReworksListItems].[SerialNumber] AS [SerialNumber], 
+    [ScaleReworksListItems].[Timestamp] AS [Timestamp], 
+    [ScaleReworksListItems].[IsValidToSpec] AS [IsValidToSpec], 
+    [ScaleReworksListItems].[ExpectedWeight] AS [ExpectedWeight], 
+    [ScaleReworksListItems].[ScaleWeight] AS [ScaleWeight], 
+    [ScaleReworksListItems].[WeightDifference] AS [WeightDifference], 
+    [ScaleReworksListItems].[IsOverWeight] AS [IsOverWeight], 
+    [ScaleReworksListItems].[IsUnderWeight] AS [IsUnderWeight], 
+    [ScaleReworksListItems].[LineId] AS [LineId], 
+    [ScaleReworksListItems].[Line] AS [Line], 
+    [ScaleReworksListItems].[IsRework] AS [IsRework], 
+    [ScaleReworksListItems].[PartNumber] AS [PartNumber], 
+    [ScaleReworksListItems].[Note] AS [Note], 
+    [ScaleReworksListItems].[MaxToleranceSpec] AS [MaxToleranceSpec], 
+    [ScaleReworksListItems].[MinToleranceSpec] AS [MinToleranceSpec], 
+    [ScaleReworksListItems].[MaxToleranceTotal] AS [MaxToleranceTotal], 
+    [ScaleReworksListItems].[MinToleranceTotal] AS [MinToleranceTotal], 
+    [ScaleReworksListItems].[ReworkId] AS [ReworkId], 
+    [ScaleReworksListItems].[ReworkDate] AS [ReworkDate], 
+    [ScaleReworksListItems].[ReworkDescription] AS [ReworkDescription], 
+    [ScaleReworksListItems].[ReworkItemNumber] AS [ReworkItemNumber], 
+    [ScaleReworksListItems].[ReworkType] AS [ReworkType], 
+    [ScaleReworksListItems].[ReworkCreatedBy] AS [ReworkCreatedBy]
+    FROM [dbo].[ScaleReworksListItems] AS [ScaleReworksListItems]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK_Line_Areas" Association="Self.FK_Line_Areas">
+      <End Role="Areas" EntitySet="Areas" />
+      <End Role="Line" EntitySet="Line" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LineScalePorts_Line" Association="Self.FK_LineScalePorts_Line">
+      <End Role="Line" EntitySet="Line" />
+      <End Role="LineScalePorts" EntitySet="LineScalePorts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleRecords_Line" Association="Self.FK_ScaleRecords_Line">
+      <End Role="Line" EntitySet="Line" />
+      <End Role="ScaleRecords" EntitySet="ScaleRecords" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworkOTPS_Line" Association="Self.FK_ScaleReworkOTPS_Line">
+      <End Role="Line" EntitySet="Line" />
+      <End Role="ScaleReworkOTPS" EntitySet="ScaleReworkOTPS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworkOTPS_ScaleReworkAccessUsers" Association="Self.FK_ScaleReworkOTPS_ScaleReworkAccessUsers">
+      <End Role="ScaleReworkAccessUsers" EntitySet="ScaleReworkAccessUsers" />
+      <End Role="ScaleReworkOTPS" EntitySet="ScaleReworkOTPS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworkOTPS_ScaleReworkIdentifiers" Association="Self.FK_ScaleReworkOTPS_ScaleReworkIdentifiers">
+      <End Role="ScaleReworkIdentifiers" EntitySet="ScaleReworkIdentifiers" />
+      <End Role="ScaleReworkOTPS" EntitySet="ScaleReworkOTPS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworks_Line" Association="Self.FK_ScaleReworks_Line">
+      <End Role="Line" EntitySet="Line" />
+      <End Role="ScaleReworks" EntitySet="ScaleReworks" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworks_ScaleReworkIdentifiers" Association="Self.FK_ScaleReworks_ScaleReworkIdentifiers">
+      <End Role="ScaleReworkIdentifiers" EntitySet="ScaleReworkIdentifiers" />
+      <End Role="ScaleReworks" EntitySet="ScaleReworks" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

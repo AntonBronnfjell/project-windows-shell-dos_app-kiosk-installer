@@ -1,0 +1,525 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="NGCoreModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Line">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Alias" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="AreaId" Type="Int32" Nullable="false" />
+    <Property Name="IsScheduled" Type="Boolean" Nullable="false" />
+    <Property Name="OwnerId" Type="Int32" />
+    <Property Name="IsHJInteractive" Type="Boolean" />
+    <Property Name="LocationId" Type="Int32" />
+    <Property Name="IsMattecInteractive" Type="Boolean" />
+    <Property Name="SecondaryDescription" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="ScaleRecords" Relationship="Self.FK_ScaleRecords_Line" FromRole="Line" ToRole="ScaleRecords" />
+    <NavigationProperty Name="LineScalePorts" Relationship="NGCoreModel.FK_LineScalePorts_Line" FromRole="Line" ToRole="LineScalePorts" />
+    <NavigationProperty Name="Areas" Relationship="NGCoreModel.FK_Line_Areas" FromRole="Line" ToRole="Areas" />
+    <NavigationProperty Name="ScaleReworkOTPS" Relationship="NGCoreModel.FK_ScaleReworkOTPS_Line" FromRole="Line" ToRole="ScaleReworkOTPS" />
+    <NavigationProperty Name="ScaleReworks" Relationship="NGCoreModel.FK_ScaleReworks_Line" FromRole="Line" ToRole="ScaleReworks" />
+  </EntityType>
+  <EntityType Name="ScaleProducts">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Code" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="350" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Weight" Type="Double" Nullable="false" />
+    <Property Name="MaxTolerance" Type="Double" Nullable="false" />
+    <Property Name="MinTolerance" Type="Double" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleRecords">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CurrentUPC" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SerialNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsValidToSpec" Type="Boolean" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="Double" Nullable="false" />
+    <Property Name="ScaleWeight" Type="Double" Nullable="false" />
+    <Property Name="WeightDifference" Type="Double" Nullable="false" />
+    <Property Name="IsOverWeight" Type="Boolean" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="Boolean" Nullable="false" />
+    <Property Name="LineId" Type="Int32" Nullable="false" />
+    <Property Name="IsRework" Type="Boolean" Nullable="false" />
+    <Property Name="PartNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Note" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaxToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="Schedule" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Line" Relationship="Self.FK_ScaleRecords_Line" FromRole="ScaleRecords" ToRole="Line" />
+    <Property Name="IsUnrecognizedItem" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="ScaleRecordsHistory">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CurrentUPC" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SerialNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsValidToSpec" Type="Boolean" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="Double" Nullable="false" />
+    <Property Name="ScaleWeight" Type="Double" Nullable="false" />
+    <Property Name="WeightDifference" Type="Double" Nullable="false" />
+    <Property Name="IsOverWeight" Type="Boolean" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="Boolean" Nullable="false" />
+    <Property Name="LineId" Type="Int32" Nullable="false" />
+    <Property Name="IsRework" Type="Boolean" Nullable="false" />
+    <Property Name="PartNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Note" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaxToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="Schedule" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsUnrecognizedItem" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="ProductionScreenListItems">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="Timestamp" />
+      <PropertyRef Name="StartTime" />
+      <PropertyRef Name="EndTime" />
+      <PropertyRef Name="PlannedQty" />
+      <PropertyRef Name="ActualQty" />
+      <PropertyRef Name="WorkOrder" />
+      <PropertyRef Name="WorkOrderQty" />
+      <PropertyRef Name="WorkOrderActualQty" />
+      <PropertyRef Name="IsScheduled" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="LineId" Type="Int32" />
+    <Property Name="LineName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="StartTime" Type="Int32" Nullable="false" />
+    <Property Name="EndTime" Type="Int32" Nullable="false" />
+    <Property Name="ItemNumber" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="Model" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="PlannedQty" Type="Int32" Nullable="false" />
+    <Property Name="ActualQty" Type="Int32" Nullable="false" />
+    <Property Name="WorkOrder" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="WorkOrderQty" Type="Int32" Nullable="false" />
+    <Property Name="WorkOrderActualQty" Type="Int32" Nullable="false" />
+    <Property Name="IsScheduled" Type="Boolean" Nullable="false" />
+    <Property Name="ItemTackTime" Type="Double" />
+    <Property Name="LineAvgTackTime" Type="Double" />
+    <Property Name="Sequence" Type="Int32" />
+    <Property Name="UpdatedTimeStamp" Type="DateTime" Precision="3" />
+  </EntityType>
+  <Association Name="FK_ScaleRecords_Line">
+    <End Role="Line" Type="Self.Line" Multiplicity="1" />
+    <End Role="ScaleRecords" Type="Self.ScaleRecords" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Line">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleRecords">
+        <PropertyRef Name="LineId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="NGCoreEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Line" EntityType="Self.Line" />
+    <EntitySet Name="ScaleProducts" EntityType="Self.ScaleProducts" />
+    <EntitySet Name="ScaleRecords" EntityType="Self.ScaleRecords" />
+    <EntitySet Name="ScaleRecordsHistory" EntityType="Self.ScaleRecordsHistory" />
+    <EntitySet Name="ProductionScreenListItems" EntityType="Self.ProductionScreenListItems" />
+    <AssociationSet Name="FK_ScaleRecords_Line" Association="Self.FK_ScaleRecords_Line">
+      <End Role="Line" EntitySet="Line" />
+      <End Role="ScaleRecords" EntitySet="ScaleRecords" />
+    </AssociationSet>
+    <EntitySet Name="LineScalePorts" EntityType="NGCoreModel.LineScalePorts" />
+    <AssociationSet Name="FK_LineScalePorts_Line" Association="NGCoreModel.FK_LineScalePorts_Line">
+      <End Role="Line" EntitySet="Line" />
+      <End Role="LineScalePorts" EntitySet="LineScalePorts" />
+    </AssociationSet>
+    <EntitySet Name="Users" EntityType="NGCoreModel.Users" />
+    <EntitySet Name="ParameterTypes" EntityType="NGCoreModel.ParameterTypes" />
+    <EntitySet Name="Areas" EntityType="NGCoreModel.Areas" />
+    <AssociationSet Name="FK_Line_Areas" Association="NGCoreModel.FK_Line_Areas">
+      <End Role="Areas" EntitySet="Areas" />
+      <End Role="Line" EntitySet="Line" />
+    </AssociationSet>
+    <EntitySet Name="ScaleReworkAccessUsers" EntityType="NGCoreModel.ScaleReworkAccessUsers" />
+    <EntitySet Name="ScaleReworkIdentifiers" EntityType="NGCoreModel.ScaleReworkIdentifiers" />
+    <EntitySet Name="ScaleReworkOTPS" EntityType="NGCoreModel.ScaleReworkOTPS" />
+    <EntitySet Name="ScaleReworks" EntityType="NGCoreModel.ScaleReworks" />
+    <AssociationSet Name="FK_ScaleReworkOTPS_Line" Association="NGCoreModel.FK_ScaleReworkOTPS_Line">
+      <End Role="Line" EntitySet="Line" />
+      <End Role="ScaleReworkOTPS" EntitySet="ScaleReworkOTPS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworks_Line" Association="NGCoreModel.FK_ScaleReworks_Line">
+      <End Role="Line" EntitySet="Line" />
+      <End Role="ScaleReworks" EntitySet="ScaleReworks" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworkOTPS_ScaleReworkAccessUsers" Association="NGCoreModel.FK_ScaleReworkOTPS_ScaleReworkAccessUsers">
+      <End Role="ScaleReworkAccessUsers" EntitySet="ScaleReworkAccessUsers" />
+      <End Role="ScaleReworkOTPS" EntitySet="ScaleReworkOTPS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworkOTPS_ScaleReworkIdentifiers" Association="NGCoreModel.FK_ScaleReworkOTPS_ScaleReworkIdentifiers">
+      <End Role="ScaleReworkIdentifiers" EntitySet="ScaleReworkIdentifiers" />
+      <End Role="ScaleReworkOTPS" EntitySet="ScaleReworkOTPS" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ScaleReworks_ScaleReworkIdentifiers" Association="NGCoreModel.FK_ScaleReworks_ScaleReworkIdentifiers">
+      <End Role="ScaleReworkIdentifiers" EntitySet="ScaleReworkIdentifiers" />
+      <End Role="ScaleReworks" EntitySet="ScaleReworks" />
+    </AssociationSet>
+    <EntitySet Name="ScaleReworkOTPSListItems" EntityType="NGCoreModel.ScaleReworkOTPSListItems" />
+    <EntitySet Name="ScaleOTPS" EntityType="NGCoreModel.ScaleOTPS" />
+    <EntitySet Name="ScaleRecordsListItems" EntityType="NGCoreModel.ScaleRecordsListItems" />
+    <EntitySet Name="ScaleReworksListItems" EntityType="NGCoreModel.ScaleReworksListItems" />
+  </EntityContainer>
+  <EntityType Name="LineScalePorts">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LineId" Type="Int32" Nullable="false" />
+    <Property Name="PortName" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Line" Relationship="NGCoreModel.FK_LineScalePorts_Line" FromRole="LineScalePorts" ToRole="Line" />
+  </EntityType>
+  <Association Name="FK_LineScalePorts_Line">
+    <End Type="NGCoreModel.Line" Role="Line" Multiplicity="1" />
+    <End Type="NGCoreModel.LineScalePorts" Role="LineScalePorts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Line">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="LineScalePorts">
+        <PropertyRef Name="LineId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Username" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="FirstName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="LastName" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+    <Property Name="Guid" Type="Binary" MaxLength="50" FixedLength="true" />
+    <Property Name="UserTypeId" Type="Int32" Nullable="false" />
+    <Property Name="OwnerId" Type="Int32" Nullable="false" />
+    <Property Name="Number" Type="Int32" Nullable="false" />
+    <Property Name="Password" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="LastLogin" Type="DateTime" Precision="3" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsAssigned" Type="Boolean" Nullable="false" />
+    <Property Name="IsAssignable" Type="Boolean" Nullable="false" />
+    <Property Name="ShiftId" Type="Int32" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="MainLocationId" Type="Int32" />
+    <Property Name="CountryCode" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="ParameterTypes">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Description" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Value" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="IsEnabled" Type="Boolean" Nullable="false" />
+    <Property Name="LastUpdatedDate" Type="DateTime" Nullable="false" Precision="3" />
+  </EntityType>
+  <EntityType Name="Areas">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="Alias" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="AreaTypeId" Type="Int32" Nullable="false" />
+    <Property Name="DepartmentId" Type="Int32" />
+    <Property Name="OwnerId" Type="Int32" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="SecondaryDescription" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="IsDailyCapture" Type="Boolean" Nullable="false" />
+    <Property Name="LocationId" Type="Int32" />
+    <Property Name="IsLPAInteractive" Type="Boolean" />
+    <Property Name="IsCARTInteractive" Type="Boolean" />
+    <NavigationProperty Name="Line" Relationship="NGCoreModel.FK_Line_Areas" FromRole="Areas" ToRole="Line" />
+  </EntityType>
+  <Association Name="FK_Line_Areas">
+    <End Type="NGCoreModel.Areas" Role="Areas" Multiplicity="1" />
+    <End Type="NGCoreModel.Line" Role="Line" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Areas">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Line">
+        <PropertyRef Name="AreaId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="ScaleReworkAccessUsers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Identifier" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Access" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="ScaleReworkOTPS" Relationship="NGCoreModel.FK_ScaleReworkOTPS_ScaleReworkAccessUsers" FromRole="ScaleReworkAccessUsers" ToRole="ScaleReworkOTPS" />
+  </EntityType>
+  <EntityType Name="ScaleReworkIdentifiers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Identifier" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="ArchivedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ItemNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="ScaleReworkOTPS" Relationship="NGCoreModel.FK_ScaleReworkOTPS_ScaleReworkIdentifiers" FromRole="ScaleReworkIdentifiers" ToRole="ScaleReworkOTPS" />
+    <NavigationProperty Name="ScaleReworks" Relationship="NGCoreModel.FK_ScaleReworks_ScaleReworkIdentifiers" FromRole="ScaleReworkIdentifiers" ToRole="ScaleReworks" />
+  </EntityType>
+  <EntityType Name="ScaleReworkOTPS">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LineId" Type="Int32" Nullable="false" />
+    <Property Name="ReworkId" Type="Int32" Nullable="false" />
+    <Property Name="ExpirationDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsExpired" Type="Boolean" Nullable="false" />
+    <Property Name="ExpirationHour" Type="Int32" Nullable="false" />
+    <Property Name="ExpirationMinute" Type="Int32" Nullable="false" />
+    <Property Name="CreatedByUserId" Type="Int32" Nullable="false" />
+    <Property Name="OTP" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Line" Relationship="NGCoreModel.FK_ScaleReworkOTPS_Line" FromRole="ScaleReworkOTPS" ToRole="Line" />
+    <NavigationProperty Name="ScaleReworkAccessUsers" Relationship="NGCoreModel.FK_ScaleReworkOTPS_ScaleReworkAccessUsers" FromRole="ScaleReworkOTPS" ToRole="ScaleReworkAccessUsers" />
+    <NavigationProperty Name="ScaleReworkIdentifiers" Relationship="NGCoreModel.FK_ScaleReworkOTPS_ScaleReworkIdentifiers" FromRole="ScaleReworkOTPS" ToRole="ScaleReworkIdentifiers" />
+  </EntityType>
+  <EntityType Name="ScaleReworks">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CurrentUPC" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SerialNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsValidToSpec" Type="Boolean" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="Double" Nullable="false" />
+    <Property Name="ScaleWeight" Type="Double" Nullable="false" />
+    <Property Name="WeightDifference" Type="Double" Nullable="false" />
+    <Property Name="IsOverWeight" Type="Boolean" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="Boolean" Nullable="false" />
+    <Property Name="LineId" Type="Int32" Nullable="false" />
+    <Property Name="IsRework" Type="Boolean" Nullable="false" />
+    <Property Name="PartNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Note" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaxToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="ReworkType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkId" Type="Int32" Nullable="false" />
+    <Property Name="ReworkIdentifier" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Line" Relationship="NGCoreModel.FK_ScaleReworks_Line" FromRole="ScaleReworks" ToRole="Line" />
+    <NavigationProperty Name="ScaleReworkIdentifiers" Relationship="NGCoreModel.FK_ScaleReworks_ScaleReworkIdentifiers" FromRole="ScaleReworks" ToRole="ScaleReworkIdentifiers" />
+  </EntityType>
+  <Association Name="FK_ScaleReworkOTPS_Line">
+    <End Type="NGCoreModel.Line" Role="Line" Multiplicity="1" />
+    <End Type="NGCoreModel.ScaleReworkOTPS" Role="ScaleReworkOTPS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Line">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworkOTPS">
+        <PropertyRef Name="LineId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworks_Line">
+    <End Type="NGCoreModel.Line" Role="Line" Multiplicity="1" />
+    <End Type="NGCoreModel.ScaleReworks" Role="ScaleReworks" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Line">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworks">
+        <PropertyRef Name="LineId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworkOTPS_ScaleReworkAccessUsers">
+    <End Type="NGCoreModel.ScaleReworkAccessUsers" Role="ScaleReworkAccessUsers" Multiplicity="1" />
+    <End Type="NGCoreModel.ScaleReworkOTPS" Role="ScaleReworkOTPS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ScaleReworkAccessUsers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworkOTPS">
+        <PropertyRef Name="CreatedByUserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworkOTPS_ScaleReworkIdentifiers">
+    <End Type="NGCoreModel.ScaleReworkIdentifiers" Role="ScaleReworkIdentifiers" Multiplicity="1" />
+    <End Type="NGCoreModel.ScaleReworkOTPS" Role="ScaleReworkOTPS" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ScaleReworkIdentifiers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworkOTPS">
+        <PropertyRef Name="ReworkId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ScaleReworks_ScaleReworkIdentifiers">
+    <End Type="NGCoreModel.ScaleReworkIdentifiers" Role="ScaleReworkIdentifiers" Multiplicity="1" />
+    <End Type="NGCoreModel.ScaleReworks" Role="ScaleReworks" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ScaleReworkIdentifiers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ScaleReworks">
+        <PropertyRef Name="ReworkId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="ScaleReworkOTPSListItems">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="LineId" />
+      <PropertyRef Name="ReworkId" />
+      <PropertyRef Name="ExpirationDate" />
+      <PropertyRef Name="CreatedDate" />
+      <PropertyRef Name="IsExpired" />
+      <PropertyRef Name="ExpirationHour" />
+      <PropertyRef Name="ExpirationMinute" />
+      <PropertyRef Name="CreatedByUserId" />
+      <PropertyRef Name="OTP" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="LineId" Type="Int32" Nullable="false" />
+    <Property Name="ReworkId" Type="Int32" Nullable="false" />
+    <Property Name="ExpirationDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsExpired" Type="Boolean" Nullable="false" />
+    <Property Name="ExpirationHour" Type="Int32" Nullable="false" />
+    <Property Name="ExpirationMinute" Type="Int32" Nullable="false" />
+    <Property Name="CreatedByUserId" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Identifier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="ItemNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="OTP" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleOTPS">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OTP" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ScaleRecordsListItems">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="CurrentUPC" />
+      <PropertyRef Name="SerialNumber" />
+      <PropertyRef Name="Timestamp" />
+      <PropertyRef Name="IsValidToSpec" />
+      <PropertyRef Name="ExpectedWeight" />
+      <PropertyRef Name="ScaleWeight" />
+      <PropertyRef Name="WeightDifference" />
+      <PropertyRef Name="IsOverWeight" />
+      <PropertyRef Name="IsUnderWeight" />
+      <PropertyRef Name="LineId" />
+      <PropertyRef Name="IsRework" />
+      <PropertyRef Name="PartNumber" />
+      <PropertyRef Name="MaxToleranceSpec" />
+      <PropertyRef Name="MinToleranceSpec" />
+      <PropertyRef Name="MaxToleranceTotal" />
+      <PropertyRef Name="MinToleranceTotal" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="CurrentUPC" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SerialNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsValidToSpec" Type="Boolean" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="Double" Nullable="false" />
+    <Property Name="ScaleWeight" Type="Double" Nullable="false" />
+    <Property Name="WeightDifference" Type="Double" Nullable="false" />
+    <Property Name="IsOverWeight" Type="Boolean" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="Boolean" Nullable="false" />
+    <Property Name="LineId" Type="Int32" Nullable="false" />
+    <Property Name="IsRework" Type="Boolean" Nullable="false" />
+    <Property Name="PartNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Note" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaxToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="Schedule" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsUnrecognizedItem" Type="Boolean" />
+    <Property Name="Line" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="ScaleReworksListItems">
+    <Key>
+      <PropertyRef Name="Id" />
+      <PropertyRef Name="CurrentUPC" />
+      <PropertyRef Name="SerialNumber" />
+      <PropertyRef Name="Timestamp" />
+      <PropertyRef Name="IsValidToSpec" />
+      <PropertyRef Name="ExpectedWeight" />
+      <PropertyRef Name="ScaleWeight" />
+      <PropertyRef Name="WeightDifference" />
+      <PropertyRef Name="IsOverWeight" />
+      <PropertyRef Name="IsUnderWeight" />
+      <PropertyRef Name="LineId" />
+      <PropertyRef Name="IsRework" />
+      <PropertyRef Name="PartNumber" />
+      <PropertyRef Name="MaxToleranceSpec" />
+      <PropertyRef Name="MinToleranceSpec" />
+      <PropertyRef Name="MaxToleranceTotal" />
+      <PropertyRef Name="MinToleranceTotal" />
+      <PropertyRef Name="ReworkId" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="CurrentUPC" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SerialNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsValidToSpec" Type="Boolean" Nullable="false" />
+    <Property Name="ExpectedWeight" Type="Double" Nullable="false" />
+    <Property Name="ScaleWeight" Type="Double" Nullable="false" />
+    <Property Name="WeightDifference" Type="Double" Nullable="false" />
+    <Property Name="IsOverWeight" Type="Boolean" Nullable="false" />
+    <Property Name="IsUnderWeight" Type="Boolean" Nullable="false" />
+    <Property Name="LineId" Type="Int32" Nullable="false" />
+    <Property Name="Line" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="IsRework" Type="Boolean" Nullable="false" />
+    <Property Name="PartNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Note" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaxToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceSpec" Type="Double" Nullable="false" />
+    <Property Name="MaxToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="MinToleranceTotal" Type="Double" Nullable="false" />
+    <Property Name="ReworkId" Type="Int32" Nullable="false" />
+    <Property Name="ReworkDate" Type="DateTime" Precision="3" />
+    <Property Name="ReworkDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkItemNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReworkCreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+</Schema>

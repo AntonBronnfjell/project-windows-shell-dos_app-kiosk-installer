@@ -1,0 +1,386 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{198046EB-2E44-4F23-96E2-2B098BE3AA0B}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MTDScaleMachines</RootNamespace>
+    <AssemblyName>MTDScaleMachines</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper">
+      <HintPath>bin\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper.Net4">
+      <HintPath>bin\AutoMapper.Net4.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonServiceLocator, Version=2.0.3.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.5.7.4\lib\net45\CommonServiceLocator.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="JWT, Version=1.3.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\JWT.1.3.4\lib\3.5\JWT.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>bin\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity">
+      <HintPath>bin\Microsoft.Practices.Unity.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.Configuration">
+      <HintPath>bin\Microsoft.Practices.Unity.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity.RegistrationByConvention">
+      <HintPath>bin\Microsoft.Practices.Unity.RegistrationByConvention.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Twilio, Version=5.53.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Twilio.5.53.1\lib\net35\Twilio.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AddUPCForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AddUPCForm.Designer.cs">
+      <DependentUpon>AddUPCForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicationServiceResponse.cs" />
+    <Compile Include="ApplicationServiceResult.cs" />
+    <Compile Include="CreateReworkForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateReworkForm.Designer.cs">
+      <DependentUpon>CreateReworkForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DomainBase\Area.cs" />
+    <Compile Include="DomainBase\DomainBase.cs" />
+    <Compile Include="DomainBase\Line.cs" />
+    <Compile Include="DomainBase\LineScalePort.cs" />
+    <Compile Include="DomainBase\ParameterType.cs" />
+    <Compile Include="DomainBase\ProductionScreenListItem.cs" />
+    <Compile Include="DomainBase\ScaleOTP.cs" />
+    <Compile Include="DomainBase\ScaleProduct.cs" />
+    <Compile Include="DomainBase\ScaleRecord.cs" />
+    <Compile Include="DomainBase\ScaleRecordsListItem.cs" />
+    <Compile Include="DomainBase\ScaleRework.cs" />
+    <Compile Include="DomainBase\ScaleReworkAccessUser.cs" />
+    <Compile Include="DomainBase\ScaleReworkIdentifier.cs" />
+    <Compile Include="DomainBase\ScaleReworkOTP.cs" />
+    <Compile Include="DomainBase\ScaleReworkOTPSListItem.cs" />
+    <Compile Include="DomainBase\ScaleReworksListItem.cs" />
+    <Compile Include="DomainBase\User.cs" />
+    <Compile Include="DomainServices\Compositors\IRepositoryCreate.cs" />
+    <Compile Include="DomainServices\Compositors\IRepositoryCreateOne.cs" />
+    <Compile Include="DomainServices\Compositors\IRepositoryDestroy.cs" />
+    <Compile Include="DomainServices\Compositors\IRepositoryGet.cs" />
+    <Compile Include="DomainServices\Compositors\IRepositoryGetOne.cs" />
+    <Compile Include="DomainServices\Compositors\IRepositoryUpdate.cs" />
+    <Compile Include="DomainServices\IAllLineListItemsRepository.cs" />
+    <Compile Include="DomainServices\IEFBaseUnit.cs" />
+    <Compile Include="DomainServices\IEFBaseUnitFactory.cs" />
+    <Compile Include="DomainServices\ILineScalePortListItemsRepository.cs" />
+    <Compile Include="DomainServices\ILineScalePortsRepository.cs" />
+    <Compile Include="DomainServices\IParameterTypesRepository.cs" />
+    <Compile Include="DomainServices\IProductionScreenListItemsRepository.cs" />
+    <Compile Include="DomainServices\IReworkRepository.cs" />
+    <Compile Include="DomainServices\IScaleProductListItemsRepository.cs" />
+    <Compile Include="DomainServices\IScaleProductRepository.cs" />
+    <Compile Include="DomainServices\IScaleRecordListItemsRepository.cs" />
+    <Compile Include="DomainServices\IScaleRecordRepository.cs" />
+    <Compile Include="DomainServices\IUserListItemsRepository.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\AllLineListItemsRepository.cs" />
+    <Compile Include="Infrastructure\EFModel\ScaleOTPS.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleRecordsListItems.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleReworksListItems.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\MappingProfiles\DataToDomainProfile.cs" />
+    <Compile Include="Infrastructure\MappingProfiles\DbContextMappingAttribute.cs" />
+    <Compile Include="Infrastructure\MappingProfiles\DomainToDataProfile.cs" />
+    <Compile Include="Infrastructure\ReworkRepository.cs" />
+    <Compile Include="Infrastructure\Utilities\EFBaseUnit.cs" />
+    <Compile Include="Infrastructure\Utilities\EFBaseUnitFactory.cs" />
+    <Compile Include="Infrastructure\EFModel\Areas.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\Line.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\LineScalePorts.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\NGCoreEntities.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NGCoreEntities.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\NGCoreEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\NGCoreEntities.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NGCoreEntities.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ParameterTypes.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ProductionScreenListItems.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleProducts.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleRecords.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleRecordsHistory.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleReworkAccessUsers.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleReworkIdentifiers.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleReworkOTPS.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleReworkOTPSListItems.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\ScaleReworks.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\EFModel\Users.cs">
+      <DependentUpon>NGCoreEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Infrastructure\Utilities\InfrastructureWorker.cs" />
+    <Compile Include="Infrastructure\LineScalePortListItemsRepository.cs" />
+    <Compile Include="Infrastructure\LineScalePortsRepository.cs" />
+    <Compile Include="Infrastructure\ListItemRepositoryBase.cs" />
+    <Compile Include="Infrastructure\ParameterTypesRepository.cs" />
+    <Compile Include="Infrastructure\ProductionScreenListItemsRepository.cs" />
+    <Compile Include="Infrastructure\ScaleProductListItemsRepository.cs" />
+    <Compile Include="Infrastructure\ScaleProductRepository.cs" />
+    <Compile Include="Infrastructure\ScaleRecordListItemsRepository.cs" />
+    <Compile Include="Infrastructure\ScaleRecordRepository.cs" />
+    <Compile Include="Infrastructure\UserListItemsRepository.cs" />
+    <Compile Include="Level.cs" />
+    <Compile Include="LinqExtensionMethods.cs" />
+    <Compile Include="ListBoxLog.cs" />
+    <Compile Include="OperationOption.cs" />
+    <Compile Include="OTPDetailsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OTPDetailsForm.Designer.cs">
+      <DependentUpon>OTPDetailsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PortReaderWorker.cs" />
+    <Compile Include="ProdStatsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProdStatsForm.Designer.cs">
+      <DependentUpon>ProdStatsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RequestAccessForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RequestAccessForm.Designer.cs">
+      <DependentUpon>RequestAccessForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RequestOTPAccessForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RequestOTPAccessForm.Designer.cs">
+      <DependentUpon>RequestOTPAccessForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReworkOptionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReworkOptionsForm.Designer.cs">
+      <DependentUpon>ReworkOptionsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ScaleRecordTemporary.cs" />
+    <Compile Include="SearchSerialNumberForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchSerialNumberForm.Designer.cs">
+      <DependentUpon>SearchSerialNumberForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SettingsForm.Designer.cs">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SMWorker.cs" />
+    <Compile Include="ViewOTPSForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ViewOTPSForm.Designer.cs">
+      <DependentUpon>ViewOTPSForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="AddUPCForm.resx">
+      <DependentUpon>AddUPCForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateReworkForm.resx">
+      <DependentUpon>CreateReworkForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OTPDetailsForm.resx">
+      <DependentUpon>OTPDetailsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProdStatsForm.resx">
+      <DependentUpon>ProdStatsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="RequestAccessForm.resx">
+      <DependentUpon>RequestAccessForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="RequestOTPAccessForm.resx">
+      <DependentUpon>RequestOTPAccessForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReworkOptionsForm.resx">
+      <DependentUpon>ReworkOptionsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchSerialNumberForm.resx">
+      <DependentUpon>SearchSerialNumberForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SettingsForm.resx">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ViewOTPSForm.resx">
+      <DependentUpon>ViewOTPSForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EntityDeploy Include="Infrastructure\EFModel\NGCoreEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>NGCoreEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Infrastructure\EFModel\NGCoreEntities.edmx.diagram">
+      <DependentUpon>NGCoreEntities.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\gear.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\mtd-logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Images\mtd-icon.ico" />
+    <Content Include="Infrastructure\EFModel\NGCoreEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>NGCoreEntities.edmx</DependentUpon>
+      <LastGenOutput>NGCoreEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Infrastructure\EFModel\NGCoreEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>NGCoreEntities.edmx</DependentUpon>
+      <LastGenOutput>NGCoreEntities.cs</LastGenOutput>
+    </Content>
+    <Content Include="README.txt" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
